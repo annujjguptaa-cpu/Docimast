@@ -1,0 +1,34 @@
+# Runs, outputs, and cloned target repositories
+runs/
+out/
+vendor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temp folders and OS files
+tmp/
+temp/
+*.tmp
+.DS_Store
+Thumbs.db

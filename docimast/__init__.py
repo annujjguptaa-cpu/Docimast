@@ -1,0 +1,2 @@
+﻿"""docimast package."""
+
