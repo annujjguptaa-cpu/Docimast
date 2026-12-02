@@ -70,6 +70,12 @@ def _print_validation_report(report: ValidationReport, validation_json_path: Pat
     for agent, entries in report.runs.items():
         rewards = [entry["reward"] for entry in entries]
         print(f"Runs ({agent}): count={len(entries)} rewards={rewards}")
+    if report.mutation is not None:
+        m = report.mutation
+        print(
+            f"Mutation: killed={m['killed']}/{m['total']} survived={m['survived']} "
+            f"score={m['mutation_score']:.2f} (threshold={m['threshold']:.2f})"
+        )
     if "total" in report.timings:
         print(f"Total duration: {report.timings['total']:.2f}s")
     print(f"Saved: {validation_json_path}")

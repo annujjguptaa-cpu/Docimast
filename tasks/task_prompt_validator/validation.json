@@ -10,16 +10,34 @@
       "details": "Valid task package at base_commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
     },
     {
+      "name": "leakage_check",
+      "passed": true,
+      "reason_code": null,
+      "details": "No code fences or leak mentions; similarity=0.133 <= 0.500"
+    },
+    {
+      "name": "size_and_realism",
+      "passed": true,
+      "reason_code": null,
+      "details": "files=2, added_lines=47, instruction_words=587"
+    },
+    {
+      "name": "isolation_check",
+      "passed": true,
+      "reason_code": null,
+      "details": "AST clean across 1 test file(s); Docker --network none verified"
+    },
+    {
       "name": "nop_check",
       "passed": true,
       "reason_code": null,
       "details": "nop reward=0.0; 6 feature tests failed, 2434 regression tests passed"
     },
     {
-      "name": "repeatability",
+      "name": "oracle_check",
       "passed": true,
       "reason_code": null,
-      "details": "Identical results across 3 nop runs (reward=0.0) and 3 oracle runs (reward=1.0)"
+      "details": "oracle reward=1.0; 2440 tests passed"
     },
     {
       "name": "regression_integrity",
@@ -28,33 +46,51 @@
       "details": "All 2434 pass_to_pass tests passed under both nop and oracle"
     },
     {
-      "name": "oracle_check",
+      "name": "wrong_solution_check",
       "passed": true,
       "reason_code": null,
-      "details": "oracle reward=1.0; 2440 tests passed"
+      "details": "All 10 wrong solutions failed >= 1 test (1 empty_patch + 9 function stubs)"
+    },
+    {
+      "name": "repeatability",
+      "passed": true,
+      "reason_code": null,
+      "details": "Identical results across 3 nop runs (reward=0.0) and 3 oracle runs (reward=1.0)"
+    },
+    {
+      "name": "mutation_check",
+      "passed": true,
+      "reason_code": null,
+      "details": "mutation_score=0.70 (14/20 killed, 6 survived; threshold=0.60; saved=mutants.json)"
     }
   ],
   "timings": {
-    "package_check": 0.006,
-    "nop_check": 43.864,
-    "repeatability": 206.725,
+    "package_check": 0.007,
+    "leakage_check": 0.002,
+    "size_and_realism": 0.001,
+    "isolation_check": 1.605,
+    "nop_check": 41.158,
+    "oracle_check": 45.394,
     "regression_integrity": 0.003,
-    "oracle_check": 0.0,
-    "total": 250.598
+    "wrong_solution_check": 6.085,
+    "repeatability": 159.093,
+    "mutation_check": 12.337,
+    "total": 265.687
   },
   "raw_logs": [
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_1\\harbor_nop.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_1\\2026-12-02__17-37-32\\task_prompt_validator__96HT2SA\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_2\\harbor_nop.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_2\\2026-12-02__17-38-16\\task_prompt_validator__Yh4NLML\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_3\\harbor_nop.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_3\\2026-12-02__17-38-56\\task_prompt_validator__CJvy5ZR\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_1\\harbor_oracle.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_1\\2026-12-02__17-39-37\\task_prompt_validator__aYRnRXJ\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_2\\harbor_oracle.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_2\\2026-12-02__17-40-19\\task_prompt_validator__adab3hT\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_3\\harbor_oracle.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_3\\2026-12-02__17-41-01\\task_prompt_validator__D8KWqYF\\verifier\\test-stdout.txt"
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_1\\harbor_nop.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_1\\2026-12-02__18-18-37\\task_prompt_validator__kuzqDWP\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_1\\harbor_oracle.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_1\\2026-12-02__18-19-19\\task_prompt_validator__wMFdVa4\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_2\\harbor_nop.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_2\\2026-12-02__18-20-10\\task_prompt_validator__GooBUrF\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_3\\harbor_nop.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_3\\2026-12-02__18-20-47\\task_prompt_validator__7MZKbnE\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_2\\harbor_oracle.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_2\\2026-12-02__18-21-26\\task_prompt_validator__JJ9WWxJ\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_3\\harbor_oracle.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_3\\2026-12-02__18-22-06\\task_prompt_validator__rMGSnQa\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\mutation\\mutants.json"
   ],
   "runs": {
     "nop": [
@@ -2504,10 +2540,10 @@
           "test_feature.py::test_prompt_validator_raises_value_error_or_bad_parameter",
           "test_feature.py::test_option_prompt_with_validator_and_max_attempts"
         ],
-        "duration": 43.778,
+        "duration": 41.092,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_1\\harbor_nop.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_1\\2026-12-02__17-37-32\\task_prompt_validator__96HT2SA"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_1\\harbor_nop.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_1\\2026-12-02__18-18-37\\task_prompt_validator__kuzqDWP"
       },
       {
         "reward": 0.0,
@@ -4955,10 +4991,10 @@
           "test_feature.py::test_prompt_validator_raises_value_error_or_bad_parameter",
           "test_feature.py::test_option_prompt_with_validator_and_max_attempts"
         ],
-        "duration": 40.394,
+        "duration": 37.043,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_2\\harbor_nop.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_2\\2026-12-02__17-38-16\\task_prompt_validator__Yh4NLML"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_2\\harbor_nop.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_2\\2026-12-02__18-20-10\\task_prompt_validator__GooBUrF"
       },
       {
         "reward": 0.0,
@@ -7406,10 +7442,10 @@
           "test_feature.py::test_prompt_validator_raises_value_error_or_bad_parameter",
           "test_feature.py::test_option_prompt_with_validator_and_max_attempts"
         ],
-        "duration": 41.042,
+        "duration": 39.316,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_3\\harbor_nop.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\nop_3\\2026-12-02__17-38-56\\task_prompt_validator__CJvy5ZR"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_3\\harbor_nop.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\nop_3\\2026-12-02__18-20-47\\task_prompt_validator__7MZKbnE"
       }
     ],
     "oracle": [
@@ -9858,10 +9894,10 @@
           "tests/test_utils/test_style.py::test_unstyle_other_ansi[x\\x1b[3~y-xy]"
         ],
         "failed_tests": [],
-        "duration": 41.383,
+        "duration": 45.336,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_1\\harbor_oracle.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_1\\2026-12-02__17-39-37\\task_prompt_validator__aYRnRXJ"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_1\\harbor_oracle.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_1\\2026-12-02__18-19-19\\task_prompt_validator__wMFdVa4"
       },
       {
         "reward": 1.0,
@@ -12308,10 +12344,10 @@
           "tests/test_utils/test_style.py::test_unstyle_other_ansi[x\\x1b[3~y-xy]"
         ],
         "failed_tests": [],
-        "duration": 42.142,
+        "duration": 40.12,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_2\\harbor_oracle.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_2\\2026-12-02__17-40-19\\task_prompt_validator__adab3hT"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_2\\harbor_oracle.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_2\\2026-12-02__18-21-26\\task_prompt_validator__JJ9WWxJ"
       },
       {
         "reward": 1.0,
@@ -14758,10 +14794,239 @@
           "tests/test_utils/test_style.py::test_unstyle_other_ansi[x\\x1b[3~y-xy]"
         ],
         "failed_tests": [],
-        "duration": 41.458,
+        "duration": 42.378,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_3\\harbor_oracle.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_120730\\oracle_3\\2026-12-02__17-41-01\\task_prompt_validator__D8KWqYF"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_3\\harbor_oracle.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\task_prompt_validator_20261202_124833\\oracle_3\\2026-12-02__18-22-06\\task_prompt_validator__rMGSnQa"
+      }
+    ]
+  },
+  "mutation": {
+    "total": 20,
+    "killed": 14,
+    "survived": 6,
+    "mutation_score": 0.7,
+    "threshold": 0.6,
+    "mutants": [
+      {
+        "mutant_id": "M001",
+        "file": "src/click/core.py",
+        "line": 3549,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to 'is'",
+        "original_snippet": "max_attempts is not None",
+        "mutated_snippet": "max_attempts is None",
+        "killed": false,
+        "return_code": 0
+      },
+      {
+        "mutant_id": "M002",
+        "file": "src/click/core.py",
+        "line": 3549,
+        "operator": "negate_boolean",
+        "description": "Negate if-condition",
+        "original_snippet": "max_attempts is not None",
+        "mutated_snippet": "not (max_attempts is not None)",
+        "killed": false,
+        "return_code": 0
+      },
+      {
+        "mutant_id": "M003",
+        "file": "src/click/core.py",
+        "line": 3034,
+        "operator": "delete_statement",
+        "description": "Delete Assign statement",
+        "original_snippet": "self.max_attempts = max_attempts",
+        "mutated_snippet": "pass",
+        "killed": false,
+        "return_code": 0
+      },
+      {
+        "mutant_id": "M004",
+        "file": "src/click/core.py",
+        "line": 3548,
+        "operator": "change_constant",
+        "description": "Mutate constant 'max_attempts' -> ''",
+        "original_snippet": "\"max_attempts\"",
+        "mutated_snippet": "''",
+        "killed": false,
+        "return_code": 0
+      },
+      {
+        "mutant_id": "M005",
+        "file": "src/click/core.py",
+        "line": 3553,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to 'is'",
+        "original_snippet": "validator is not None",
+        "mutated_snippet": "validator is None",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M006",
+        "file": "src/click/core.py",
+        "line": 3553,
+        "operator": "negate_boolean",
+        "description": "Negate if-condition",
+        "original_snippet": "validator is not None",
+        "mutated_snippet": "not (validator is not None)",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M007",
+        "file": "src/click/core.py",
+        "line": 3035,
+        "operator": "delete_statement",
+        "description": "Delete Assign statement",
+        "original_snippet": "self.validator = validator",
+        "mutated_snippet": "pass",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M008",
+        "file": "src/click/core.py",
+        "line": 3550,
+        "operator": "change_constant",
+        "description": "Mutate constant 'max_attempts' -> ''",
+        "original_snippet": "\"max_attempts\"",
+        "mutated_snippet": "''",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M009",
+        "file": "src/click/termui.py",
+        "line": 254,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to 'is'",
+        "original_snippet": "max_attempts is not None",
+        "mutated_snippet": "max_attempts is None",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M010",
+        "file": "src/click/termui.py",
+        "line": 254,
+        "operator": "negate_boolean",
+        "description": "Negate if-condition",
+        "original_snippet": "max_attempts is not None",
+        "mutated_snippet": "not (max_attempts is not None)",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M011",
+        "file": "src/click/core.py",
+        "line": 3548,
+        "operator": "delete_statement",
+        "description": "Delete Assign statement",
+        "original_snippet": "max_attempts = getattr(self, \"max_attempts\", None)",
+        "mutated_snippet": "pass",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M012",
+        "file": "src/click/core.py",
+        "line": 3552,
+        "operator": "change_constant",
+        "description": "Mutate constant 'validator' -> ''",
+        "original_snippet": "\"validator\"",
+        "mutated_snippet": "''",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M013",
+        "file": "src/click/termui.py",
+        "line": 255,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to '>'",
+        "original_snippet": "max_attempts <= 0",
+        "mutated_snippet": "max_attempts > 0",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M014",
+        "file": "src/click/termui.py",
+        "line": 255,
+        "operator": "negate_boolean",
+        "description": "Negate if-condition",
+        "original_snippet": "not isinstance(max_attempts, int) or isinstance(max_attempts, bool) or max_attempts <= 0",
+        "mutated_snippet": "not (not isinstance(max_attempts, int) or isinstance(max_attempts, bool) or max_attempts <= 0)",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M015",
+        "file": "src/click/core.py",
+        "line": 3550,
+        "operator": "delete_statement",
+        "description": "Delete Assign statement",
+        "original_snippet": "prompt_kwargs[\"max_attempts\"] = max_attempts",
+        "mutated_snippet": "pass",
+        "killed": false,
+        "return_code": 0
+      },
+      {
+        "mutant_id": "M016",
+        "file": "src/click/core.py",
+        "line": 3554,
+        "operator": "change_constant",
+        "description": "Mutate constant 'validator' -> ''",
+        "original_snippet": "\"validator\"",
+        "mutated_snippet": "''",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M017",
+        "file": "src/click/termui.py",
+        "line": 273,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to '<'",
+        "original_snippet": "attempts >= max_attempts",
+        "mutated_snippet": "attempts < max_attempts",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M018",
+        "file": "src/click/termui.py",
+        "line": 255,
+        "operator": "negate_boolean",
+        "description": "Remove unary 'not'",
+        "original_snippet": "not isinstance(max_attempts, int)",
+        "mutated_snippet": "(isinstance(max_attempts, int))",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M019",
+        "file": "src/click/core.py",
+        "line": 3552,
+        "operator": "delete_statement",
+        "description": "Delete Assign statement",
+        "original_snippet": "validator = getattr(self, \"validator\", None)",
+        "mutated_snippet": "pass",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M020",
+        "file": "src/click/termui.py",
+        "line": 255,
+        "operator": "change_constant",
+        "description": "Mutate constant 0 -> 1",
+        "original_snippet": "0",
+        "mutated_snippet": "1",
+        "killed": false,
+        "return_code": 0
       }
     ]
   }

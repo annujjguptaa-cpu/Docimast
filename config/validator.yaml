@@ -1,0 +1,22 @@
+# Validator configuration flags and thresholds (all checks enabled by default)
+enable_package_check: true
+enable_leakage_check: true
+enable_size_and_realism_check: true
+enable_isolation_check: true
+enable_nop_check: true
+enable_oracle_check: true
+enable_regression_integrity: true
+enable_wrong_solution_check: true
+enable_repeatability_check: true
+enable_mutation_check: true
+
+leakage_similarity_threshold: 0.5
+min_patch_files: 1
+max_patch_files: 5
+min_patch_added_lines: 15
+max_patch_added_lines: 300
+min_instruction_words: 120
+max_instruction_words: 800
+repeatability_runs: 3
+max_mutants: 20
+mutation_score_threshold: 0.6

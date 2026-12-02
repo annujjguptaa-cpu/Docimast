@@ -10,16 +10,34 @@
       "details": "Valid task package at base_commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
     },
     {
+      "name": "leakage_check",
+      "passed": true,
+      "reason_code": null,
+      "details": "No code fences or leak mentions; similarity=0.253 <= 0.500"
+    },
+    {
+      "name": "size_and_realism",
+      "passed": true,
+      "reason_code": null,
+      "details": "files=1, added_lines=43, instruction_words=299"
+    },
+    {
+      "name": "isolation_check",
+      "passed": true,
+      "reason_code": null,
+      "details": "AST clean across 1 test file(s); Docker --network none verified"
+    },
+    {
       "name": "nop_check",
       "passed": true,
       "reason_code": null,
       "details": "nop reward=0.0; 13 feature tests failed, 166 regression tests passed"
     },
     {
-      "name": "repeatability",
+      "name": "oracle_check",
       "passed": true,
       "reason_code": null,
-      "details": "Identical results across 3 nop runs (reward=0.0) and 3 oracle runs (reward=1.0)"
+      "details": "oracle reward=1.0; 179 tests passed"
     },
     {
       "name": "regression_integrity",
@@ -28,33 +46,51 @@
       "details": "All 166 pass_to_pass tests passed under both nop and oracle"
     },
     {
-      "name": "oracle_check",
+      "name": "wrong_solution_check",
       "passed": true,
       "reason_code": null,
-      "details": "oracle reward=1.0; 179 tests passed"
+      "details": "All 7 wrong solutions failed >= 1 test (1 empty_patch + 6 function stubs)"
+    },
+    {
+      "name": "repeatability",
+      "passed": true,
+      "reason_code": null,
+      "details": "Identical results across 3 nop runs (reward=0.0) and 3 oracle runs (reward=1.0)"
+    },
+    {
+      "name": "mutation_check",
+      "passed": true,
+      "reason_code": null,
+      "details": "mutation_score=0.90 (18/20 killed, 2 survived; threshold=0.60; saved=mutants.json)"
     }
   ],
   "timings": {
-    "package_check": 0.004,
-    "nop_check": 37.27,
-    "repeatability": 136.275,
+    "package_check": 0.027,
+    "leakage_check": 0.002,
+    "size_and_realism": 0.001,
+    "isolation_check": 1.803,
+    "nop_check": 30.47,
+    "oracle_check": 28.166,
     "regression_integrity": 0.001,
-    "oracle_check": 0.0,
-    "total": 173.551
+    "wrong_solution_check": 4.918,
+    "repeatability": 111.85,
+    "mutation_check": 13.674,
+    "total": 190.912
   },
   "raw_logs": [
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_1\\harbor_nop.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_1\\2026-12-02__15-55-29\\hand_task_001__NkxqLCg\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_2\\harbor_nop.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_2\\2026-12-02__15-56-06\\hand_task_001__A3nHxrP\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_3\\harbor_nop.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_3\\2026-12-02__15-56-33\\hand_task_001__y7nY5Ah\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_1\\harbor_oracle.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_1\\2026-12-02__15-57-00\\hand_task_001__LvQo2jm\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_2\\harbor_oracle.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_2\\2026-12-02__15-57-27\\hand_task_001__6eCesEi\\verifier\\test-stdout.txt",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_3\\harbor_oracle.log",
-    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_3\\2026-12-02__15-57-55\\hand_task_001__vd2kUvU\\verifier\\test-stdout.txt"
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_1\\harbor_nop.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_1\\2026-12-02__18-15-16\\hand_task_001__oWjvp9L\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_1\\harbor_oracle.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_1\\2026-12-02__18-15-46\\hand_task_001__3iEEg43\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_2\\harbor_nop.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_2\\2026-12-02__18-16-19\\hand_task_001__ppFBK2a\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_3\\harbor_nop.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_3\\2026-12-02__18-16-49\\hand_task_001__BE3i45G\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_2\\harbor_oracle.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_2\\2026-12-02__18-17-16\\hand_task_001__anoWBdG\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_3\\harbor_oracle.log",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_3\\2026-12-02__18-17-43\\hand_task_001__4CVJ79z\\verifier\\test-stdout.txt",
+    "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\mutation\\mutants.json"
   ],
   "runs": {
     "nop": [
@@ -243,10 +279,10 @@
           "test_feature.py::test_default_command_result_callback_and_chain[True-[42]]",
           "test_feature.py::test_default_command_token_normalize_func"
         ],
-        "duration": 37.214,
+        "duration": 30.421,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_1\\harbor_nop.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_1\\2026-12-02__15-55-29\\hand_task_001__NkxqLCg"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_1\\harbor_nop.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_1\\2026-12-02__18-15-16\\hand_task_001__oWjvp9L"
       },
       {
         "reward": 0.0,
@@ -433,10 +469,10 @@
           "test_feature.py::test_default_command_result_callback_and_chain[True-[42]]",
           "test_feature.py::test_default_command_token_normalize_func"
         ],
-        "duration": 27.248,
+        "duration": 29.059,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_2\\harbor_nop.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_2\\2026-12-02__15-56-06\\hand_task_001__A3nHxrP"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_2\\harbor_nop.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_2\\2026-12-02__18-16-19\\hand_task_001__ppFBK2a"
       },
       {
         "reward": 0.0,
@@ -623,10 +659,10 @@
           "test_feature.py::test_default_command_result_callback_and_chain[True-[42]]",
           "test_feature.py::test_default_command_token_normalize_func"
         ],
-        "duration": 26.197,
+        "duration": 27.059,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_3\\harbor_nop.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\nop_3\\2026-12-02__15-56-33\\hand_task_001__y7nY5Ah"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_3\\harbor_nop.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\nop_3\\2026-12-02__18-16-49\\hand_task_001__BE3i45G"
       }
     ],
     "oracle": [
@@ -814,10 +850,10 @@
           "tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments"
         ],
         "failed_tests": [],
-        "duration": 27.245,
+        "duration": 28.114,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_1\\harbor_oracle.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_1\\2026-12-02__15-57-00\\hand_task_001__LvQo2jm"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_1\\harbor_oracle.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_1\\2026-12-02__18-15-46\\hand_task_001__3iEEg43"
       },
       {
         "reward": 1.0,
@@ -1003,10 +1039,10 @@
           "tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments"
         ],
         "failed_tests": [],
-        "duration": 27.55,
+        "duration": 27.787,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_2\\harbor_oracle.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_2\\2026-12-02__15-57-27\\hand_task_001__6eCesEi"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_2\\harbor_oracle.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_2\\2026-12-02__18-17-16\\hand_task_001__anoWBdG"
       },
       {
         "reward": 1.0,
@@ -1192,10 +1228,239 @@
           "tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments"
         ],
         "failed_tests": [],
-        "duration": 27.791,
+        "duration": 27.747,
         "return_code": 0,
-        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_3\\harbor_oracle.log",
-        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_102527\\oracle_3\\2026-12-02__15-57-55\\hand_task_001__vd2kUvU"
+        "raw_output_path": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_3\\harbor_oracle.log",
+        "trial_dir": "C:\\Users\\ASUS\\Downloads\\Docimast\\runs\\validate\\hand_task_001_20261202_124512\\oracle_3\\2026-12-02__18-17-43\\hand_task_001__4CVJ79z"
+      }
+    ]
+  },
+  "mutation": {
+    "total": 20,
+    "killed": 18,
+    "survived": 2,
+    "mutation_score": 0.9,
+    "threshold": 0.6,
+    "mutants": [
+      {
+        "mutant_id": "M001",
+        "file": "src/click/core.py",
+        "line": 1751,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to 'is'",
+        "original_snippet": "default_command is not None",
+        "mutated_snippet": "default_command is None",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M002",
+        "file": "src/click/core.py",
+        "line": 2062,
+        "operator": "return_none",
+        "description": "Replace return value with None",
+        "original_snippet": "return _process_result([sub_ctx.command.invoke(sub_ctx)])",
+        "mutated_snippet": "return None",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M003",
+        "file": "src/click/core.py",
+        "line": 1751,
+        "operator": "negate_boolean",
+        "description": "Negate if-condition",
+        "original_snippet": "default_command is not None and invoke_without_command",
+        "mutated_snippet": "not (default_command is not None and invoke_without_command)",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M004",
+        "file": "src/click/core.py",
+        "line": 1752,
+        "operator": "delete_statement",
+        "description": "Delete Raise statement",
+        "original_snippet": "raise ValueError(\n                \"Cannot set both 'default_command' and 'invoke_without_command'.\"\n            )",
+        "mutated_snippet": "pass",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M005",
+        "file": "src/click/core.py",
+        "line": 1753,
+        "operator": "change_constant",
+        "description": "Mutate constant \"Cannot set both 'default_command' and 'invoke_without_command'.\" -> ''",
+        "original_snippet": "\"Cannot set both 'default_command' and 'invoke_without_command'.\"",
+        "mutated_snippet": "''",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M006",
+        "file": "src/click/core.py",
+        "line": 1765,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to 'is not'",
+        "original_snippet": "default_command is None",
+        "mutated_snippet": "default_command is not None",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M007",
+        "file": "src/click/core.py",
+        "line": 2065,
+        "operator": "return_none",
+        "description": "Replace return value with None",
+        "original_snippet": "return _process_result(sub_ctx.command.invoke(sub_ctx))",
+        "mutated_snippet": "return None",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M008",
+        "file": "src/click/core.py",
+        "line": 1751,
+        "operator": "negate_boolean",
+        "description": "Swap boolean operator and -> or",
+        "original_snippet": "default_command is not None and invoke_without_command",
+        "mutated_snippet": "(default_command is not None) or (invoke_without_command)",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M009",
+        "file": "src/click/core.py",
+        "line": 1765,
+        "operator": "delete_statement",
+        "description": "Delete Assign statement",
+        "original_snippet": "no_args_is_help = not invoke_without_command and default_command is None",
+        "mutated_snippet": "pass",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M010",
+        "file": "src/click/core.py",
+        "line": 2051,
+        "operator": "change_constant",
+        "description": "Mutate constant '*' -> ''",
+        "original_snippet": "\"*\"",
+        "mutated_snippet": "''",
+        "killed": false,
+        "return_code": 0
+      },
+      {
+        "mutant_id": "M011",
+        "file": "src/click/core.py",
+        "line": 1771,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to 'is'",
+        "original_snippet": "default_command is not None",
+        "mutated_snippet": "default_command is None",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M012",
+        "file": "src/click/core.py",
+        "line": 1765,
+        "operator": "negate_boolean",
+        "description": "Remove unary 'not'",
+        "original_snippet": "not invoke_without_command",
+        "mutated_snippet": "(invoke_without_command)",
+        "killed": false,
+        "return_code": 0
+      },
+      {
+        "mutant_id": "M013",
+        "file": "src/click/core.py",
+        "line": 1769,
+        "operator": "delete_statement",
+        "description": "Delete Assign statement",
+        "original_snippet": "self.default_command = default_command",
+        "mutated_snippet": "pass",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M014",
+        "file": "src/click/core.py",
+        "line": 2040,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to 'is'",
+        "original_snippet": "self.default_command is not None",
+        "mutated_snippet": "self.default_command is None",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M015",
+        "file": "src/click/core.py",
+        "line": 1765,
+        "operator": "negate_boolean",
+        "description": "Swap boolean operator and -> or",
+        "original_snippet": "not invoke_without_command and default_command is None",
+        "mutated_snippet": "(not invoke_without_command) or (default_command is None)",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M016",
+        "file": "src/click/core.py",
+        "line": 1771,
+        "operator": "delete_statement",
+        "description": "Delete Assign statement",
+        "original_snippet": "optional_subcommand = invoke_without_command or default_command is not None",
+        "mutated_snippet": "pass",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M017",
+        "file": "src/click/core.py",
+        "line": 2043,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to 'is not'",
+        "original_snippet": "cmd is None",
+        "mutated_snippet": "cmd is not None",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M018",
+        "file": "src/click/core.py",
+        "line": 1771,
+        "operator": "negate_boolean",
+        "description": "Swap boolean operator or -> and",
+        "original_snippet": "invoke_without_command or default_command is not None",
+        "mutated_snippet": "(invoke_without_command) and (default_command is not None)",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M019",
+        "file": "src/click/core.py",
+        "line": 2041,
+        "operator": "delete_statement",
+        "description": "Delete Assign statement",
+        "original_snippet": "cmd_name = self.default_command",
+        "mutated_snippet": "pass",
+        "killed": true,
+        "return_code": 1
+      },
+      {
+        "mutant_id": "M020",
+        "file": "src/click/core.py",
+        "line": 2043,
+        "operator": "flip_comparison",
+        "description": "Flip comparison operator to 'is'",
+        "original_snippet": "ctx.token_normalize_func is not None",
+        "mutated_snippet": "ctx.token_normalize_func is None",
+        "killed": true,
+        "return_code": 1
       }
     ]
   }

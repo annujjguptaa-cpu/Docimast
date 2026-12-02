@@ -5,14 +5,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from docimast.mutation.engine import MutantResult, MutationReport
 from docimast.validator.checks import (
     nop_check,
     oracle_check,
     regression_integrity,
     repeatability,
 )
+from docimast.validator.docker_eval import DockerProbeResult
 from docimast.validator.harbor_runner import HarborResult
-from docimast.validator.validate import validate_task
+from docimast.validator.validate import ValidationConfig, validate_task
 from tests.test_package_check import _make_valid_task
 
 
@@ -114,23 +116,78 @@ def test_repeatability_detects_flaky_oracle(tmp_path: Path) -> None:
     assert res.reason_code == "NOT_REPEATABLE"
 
 
-def test_validate_task_full_accept_and_stops_on_first_failure(tmp_path: Path) -> None:
+def test_validate_task_full_accept_and_stops_on_first_failure(tmp_path: Path, monkeypatch) -> None:
     task_dir, target_yaml = _make_valid_task(tmp_path)
+    # Provide realistic instruction (>=120 words), patch (>=15 added lines), and valid test file.
+    (task_dir / "instruction.md").write_text(
+        " ".join(["Implement native default subcommand handling for click groups."] * 25) + "\n",
+        encoding="utf-8",
+    )
+    patch_body = "\n".join(f"+    val_{i} = {i}" for i in range(18))
+    (task_dir / "solution" / "solution.patch").write_text(
+        "diff --git a/src/click/core.py b/src/click/core.py\n"
+        "--- a/src/click/core.py\n"
+        "+++ b/src/click/core.py\n"
+        "@@ -1,1 +1,19 @@\n"
+        " def helper():\n"
+        f"{patch_body}\n",
+        encoding="utf-8",
+    )
+    (task_dir / "tests" / "test_feature.py").write_text(
+        "def test_new():\n    assert 1 == 1\n",
+        encoding="utf-8",
+    )
+
+    def fake_scenario_runner(t_dir: Path, w_dir: Path, scenarios, targets, apply_sol: bool):
+        # isolation runs apply_sol=True (return 0); wrong_solution runs apply_sol=False (must return != 0)
+        rc = 0 if apply_sol else 1
+        return [DockerProbeResult(name=name, return_code=rc, stdout="ok") for name, _ in scenarios]
+
+    def fake_mutant_runner(t_dir: Path, w_dir: Path, scenarios, targets):
+        return [DockerProbeResult(name=name, return_code=1, stdout="killed") for name, _ in scenarios]
+
+    monkeypatch.setattr(
+        "docimast.mutation.engine.load_patched_sources_for_task",
+        lambda *args, **kwargs: {
+            "src/click/core.py": "def helper():\n" + "\n".join(f"    val_{i} = {i}" for i in range(18)) + "\n"
+        },
+    )
+    monkeypatch.setattr(
+        "docimast.validator.checks.load_base_sources",
+        lambda *args, **kwargs: {"src/click/core.py": "def helper():\n    pass\n"},
+    )
+
     report = validate_task(
         task_dir,
         out_dir=tmp_path / "val_ok",
         target_config_path=target_yaml,
         runner=_good_runner,
+        config=ValidationConfig(),
+        scenario_runner=fake_scenario_runner,
+        mutant_runner=fake_mutant_runner,
     )
     assert report.accepted is True
     assert report.reason_code is None
     assert len(report.runs["nop"]) == 3
     assert len(report.runs["oracle"]) == 3
+    assert [c.name for c in report.checks] == [
+        "package_check",
+        "leakage_check",
+        "size_and_realism",
+        "isolation_check",
+        "nop_check",
+        "oracle_check",
+        "regression_integrity",
+        "wrong_solution_check",
+        "repeatability",
+        "mutation_check",
+    ]
 
     saved = report.save(task_dir / "validation.json")
     data = json.loads(saved.read_text(encoding="utf-8"))
     assert data["accepted"] is True
     assert len(data["runs"]["oracle"]) == 3
+    assert data["mutation"]["mutation_score"] == 1.0
 
     # Truncated task.toml stops immediately at package_check (0 runner calls)
     called = []
@@ -145,8 +202,11 @@ def test_validate_task_full_accept_and_stops_on_first_failure(tmp_path: Path) ->
         out_dir=tmp_path / "val_bad",
         target_config_path=target_yaml,
         runner=tracking_runner,
+        scenario_runner=fake_scenario_runner,
+        mutant_runner=fake_mutant_runner,
     )
     assert bad_report.accepted is False
     assert bad_report.reason_code == "BAD_PACKAGE"
+    assert called == []
     assert called == []
     assert len(bad_report.checks) == 1

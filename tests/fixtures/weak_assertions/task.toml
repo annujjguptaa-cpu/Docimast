@@ -1,0 +1,27 @@
+schema_version = "1.4"
+
+[task]
+name = "docimast/hand-task-001"
+version = "0.1.0"
+description = "Add default_command parameter and invocation behavior to click.Group."
+keywords = ["click", "cli", "group", "feature"]
+
+[metadata]
+repo_url = "https://github.com/pallets/click"
+base_tag = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+environment_mode = "shared"
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/app"
