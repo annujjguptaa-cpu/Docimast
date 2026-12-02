@@ -1,0 +1,8 @@
+[
+  "test_feature.py::test_prompt_validator_boolean_success",
+  "test_feature.py::test_prompt_validator_string_error_message",
+  "test_feature.py::test_prompt_max_attempts_exhaustion",
+  "test_feature.py::test_invalid_max_attempts_configuration",
+  "test_feature.py::test_prompt_validator_raises_value_error_or_bad_parameter",
+  "test_feature.py::test_option_prompt_with_validator_and_max_attempts"
+]

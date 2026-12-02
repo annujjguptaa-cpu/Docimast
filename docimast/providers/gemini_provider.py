@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import time
 from typing import Any
 
 from docimast.evidence.logger import EvidenceLogger, redact_secrets
@@ -44,23 +45,35 @@ class GeminiProvider(LLMProvider):
         except ImportError as exc:
             raise ProviderError("google-genai package is not installed.") from exc
 
-        try:
-            client = genai.Client(
-                api_key=self._api_key,
-                http_options=types.HttpOptions(timeout=60000),
-            )
-            config_kwargs: dict[str, Any] = {
-                "system_instruction": system,
-                "temperature": temperature,
-            }
-            if json_schema is not None:
-                config_kwargs["response_mime_type"] = "application/json"
-            config = types.GenerateContentConfig(**config_kwargs)
-            resp = client.models.generate_content(
-                model=self.model,
-                contents=user,
-                config=config,
-            )
-            return resp.text or ""
-        except Exception as exc:
-            raise ProviderError(redact_secrets(f"Gemini call failed: {exc}")) from exc
+        client = genai.Client(
+            api_key=self._api_key,
+            http_options=types.HttpOptions(timeout=60000),
+        )
+        config_kwargs: dict[str, Any] = {
+            "system_instruction": system,
+            "temperature": temperature,
+        }
+        if json_schema is not None:
+            config_kwargs["response_mime_type"] = "application/json"
+            if "properties" in json_schema or "items" in json_schema:
+                config_kwargs["response_json_schema"] = json_schema
+        config = types.GenerateContentConfig(**config_kwargs)
+
+        last_exc: Exception | None = None
+        for attempt in range(4):
+            try:
+                resp = client.models.generate_content(
+                    model=self.model,
+                    contents=user,
+                    config=config,
+                )
+                return resp.text or ""
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc)
+                if ("503" in msg or "429" in msg or "UNAVAILABLE" in msg) and attempt < 3:
+                    time.sleep(2 ** (attempt + 1))
+                    continue
+                raise ProviderError(redact_secrets(f"Gemini call failed: {exc}")) from exc
+
+        raise ProviderError(redact_secrets(f"Gemini call failed: {last_exc}")) from last_exc

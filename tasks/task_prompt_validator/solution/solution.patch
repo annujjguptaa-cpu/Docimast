@@ -1,0 +1,142 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..75dbdcc 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2967,6 +2967,8 @@ class Option(Parameter):
+     prompt_required: bool
+     hide_input: bool
+     hidden: bool
++    max_attempts: int | None
++    validator: t.Callable[[t.Any], bool | str] | None
+ 
+     _flag_needs_value: bool
+     is_flag: bool
+@@ -2988,6 +2990,8 @@ class Option(Parameter):
+         confirmation_prompt: bool | str = False,
+         prompt_required: bool = True,
+         hide_input: bool = False,
++        max_attempts: int | None = None,
++        validator: t.Callable[[t.Any], bool | str] | None = None,
+         is_flag: bool | None = None,
+         flag_value: t.Any = UNSET,
+         multiple: bool = False,
+@@ -3027,6 +3031,8 @@ class Option(Parameter):
+         self.prompt_required = prompt_required
+         self.hide_input = hide_input
+         self.hidden = hidden
++        self.max_attempts = max_attempts
++        self.validator = validator
+ 
+         # Phase 2: flag-kind inference.
+         self.is_flag, self._flag_needs_value = self._infer_flag_kind(
+@@ -3539,6 +3545,14 @@ class Option(Parameter):
+         if self.show_default is not None:
+             prompt_kwargs["show_default"] = self.show_default
+ 
++        max_attempts = getattr(self, "max_attempts", None)
++        if max_attempts is not None:
++            prompt_kwargs["max_attempts"] = max_attempts
++
++        validator = getattr(self, "validator", None)
++        if validator is not None:
++            prompt_kwargs["validator"] = validator
++
+         return prompt(
+             self.prompt,
+             # Use ``None`` to inform the prompt() function to reiterate until a valid
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..86e27bf 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -16,6 +16,7 @@ from . import _compat
+ from ._compat import isatty
+ from ._compat import strip_ansi
+ from .exceptions import Abort
++from .exceptions import BadParameter
+ from .exceptions import UsageError
+ from .globals import resolve_color_default
+ from .types import Choice
+@@ -147,6 +148,8 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
++    validator: t.Callable[[t.Any], bool | str] | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +165,8 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
++    validator: t.Callable[[V], bool | str] | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +181,8 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
++    validator: t.Callable[[t.Any], bool | str] | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -244,6 +251,10 @@ def prompt(
+                 echo(None, err=err)
+             raise Abort() from None
+ 
++    if max_attempts is not None:
++        if not isinstance(max_attempts, int) or isinstance(max_attempts, bool) or max_attempts <= 0:
++            raise ValueError("max_attempts must be an integer greater than 0.")
++
+     if value_proc is None:
+         value_proc = convert_type(type, default)
+ 
+@@ -257,16 +268,20 @@ def prompt(
+ 
+         confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+ 
++    attempts = 0
+     while True:
++        if max_attempts is not None and attempts >= max_attempts:
++            raise UsageError("Maximum number of prompt attempts reached.")
++        attempts += 1
++
++        is_default_input = False
+         while True:
+             value = prompt_func(prompt)
+             if value:
+                 break
+             elif default is not None:
+-                # Defaults of any type are accepted and round trip through
+-                # value_proc like typed input, so the annotation is only
+-                # accurate for typed input.
+                 value = t.cast("str", default)
++                is_default_input = True
+                 break
+         try:
+             result = value_proc(value)
+@@ -274,6 +289,21 @@ def prompt(
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+             echo(_("Error: {message}").format(message=message), err=err)
+             continue
++
++        if validator is not None and not is_default_input:
++            try:
++                valid_res = validator(result)
++            except (ValueError, BadParameter) as e:
++                msg = str(e)
++                message = _mask_hidden_input(msg, value) if hide_input else msg
++                echo(_("Error: {message}").format(message=message), err=err)
++                continue
++            if valid_res is not True:
++                msg = valid_res if isinstance(valid_res, str) else _("Invalid value: {value!r}").format(value=value)
++                message = _mask_hidden_input(msg, value) if hide_input else msg
++                echo(_("Error: {message}").format(message=message), err=err)
++                continue
++
+         if not confirmation_prompt:
+             return result
+         while True:
