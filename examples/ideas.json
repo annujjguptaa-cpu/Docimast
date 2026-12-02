@@ -1,0 +1,59 @@
+[
+  {
+    "title": "Hidden legacy choices in click.Choice",
+    "kind": "new_feature",
+    "area": "parameter_types_and_conversion",
+    "summary": "Add an optional hidden_choices parameter to click.Choice so deprecated or alias choice values remain accepted during conversion without appearing in help metavars or error prompts.",
+    "user_visible_behavior": "Passing Choice(['fast', 'balanced'], hidden_choices=['quick']) accepts '--mode quick' and converts it to 'quick', while '--help' shows '[fast|balanced]' and invalid-choice messages omit 'quick'.",
+    "rules": [
+      "Choice.__init__ accepts hidden_choices: Iterable[Any] | None = None and stores normalized tuple self.hidden_choices.",
+      "hidden_choices values are normalized using normalize_choice(choice, ctx), respecting case_sensitive and Context.token_normalize_func.",
+      "Choice.get_metavar and Choice.get_missing_message list only visible choices and omit hidden_choices.",
+      "Choice.convert checks both visible choices and hidden_choices; hidden_choices returns the original hidden choice object unless empty/ambiguous.",
+      "ValueError is raised if a normalized hidden choice collides with a visible choice."
+    ],
+    "edge_cases": [
+      "Case-insensitive matching with case_sensitive=False applies to hidden_choices too.",
+      "Context.token_normalize_func normalizes both visible and hidden choices consistently.",
+      "Empty hidden_choices=() leaves Choice behavior identical to existing defaults."
+    ],
+    "interactions_with_existing_features": [
+      "Interacts with Parameter.show_choices and Choice.get_metavar formatting.",
+      "Interacts with Context.token_normalize_func and Option.to_info_dict."
+    ],
+    "new_public_names": [
+      "hidden_choices"
+    ],
+    "target_files": [
+      "src/click/types.py"
+    ]
+  },
+  {
+    "title": "Envvar value redaction in help and error messages",
+    "kind": "behavior_change",
+    "area": "environment_variables_and_files",
+    "summary": "Add redact_envvar: bool = False to click.Option so sensitive environment variable values are masked in error messages and prompts while still showing the variable name when show_envvar=True.",
+    "user_visible_behavior": "When an Option has envvar='API_TOKEN', show_envvar=True, and redact_envvar=True, invalid-value errors display '[REDACTED]' instead of the secret envvar value while still showing '(env var: API_TOKEN)'.",
+    "rules": [
+      "Option.__init__ accepts redact_envvar: bool = False and stores self.redact_envvar.",
+      "When ParameterSource.ENVIRONMENT supplies a value that fails type conversion on an Option with redact_envvar=True, BadParameter formats the offending value as '[REDACTED]'.",
+      "Help output with show_envvar=True still displays the variable name, never the environment variable's value.",
+      "Values supplied on the command line (ParameterSource.COMMANDLINE) are unaffected unless sourced from environment."
+    ],
+    "edge_cases": [
+      "Multi-value envvar sequences (multiple=True or nargs>1) mask every element when source is ENVIRONMENT.",
+      "Combination with default_map or auto_envvar_prefix respects redact_envvar when ParameterSource is ENVIRONMENT."
+    ],
+    "interactions_with_existing_features": [
+      "Interacts with Option.show_envvar and auto_envvar_prefix.",
+      "Interacts with BadParameter and ParameterSource.ENVIRONMENT."
+    ],
+    "new_public_names": [
+      "redact_envvar"
+    ],
+    "target_files": [
+      "src/click/core.py",
+      "src/click/exceptions.py"
+    ]
+  }
+]
