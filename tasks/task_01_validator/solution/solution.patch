@@ -1,0 +1,73 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..9bbab4c 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,8 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    validator: t.Callable[[str], bool] | None = None,
++    invalid_prompt_message: str | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +164,8 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    validator: t.Callable[[V], bool] | None = None,
++    invalid_prompt_message: str | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +180,8 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    validator: t.Callable[[t.Any], bool] | None = None,
++    invalid_prompt_message: str | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -205,6 +211,11 @@ def prompt(
+                          For example if type is a Choice of either day or week,
+                          show_choices is true and text is "Group by" then the
+                          prompt will be "Group by (day, week): ".
++    :param validator: An optional callable that takes the processed input
++                      value and returns a boolean or raises an exception
++                      if invalid.
++    :param invalid_prompt_message: An optional error message displayed when
++                                   validation fails.
+ 
+     .. versionchanged:: 8.5.0
+         Generically typed: the return type is narrowed by ``type``,
+@@ -274,6 +285,29 @@ def prompt(
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+             echo(_("Error: {message}").format(message=message), err=err)
+             continue
++
++        if validator is not None:
++            try:
++                valid = validator(result)
++                if valid is False:
++                    raise ValueError()
++            except (ValueError, Exception) as e:
++                if invalid_prompt_message is not None:
++                    err_msg = invalid_prompt_message
++                elif str(e):
++                    err_msg = str(e)
++                else:
++                    err_msg = _("Error: invalid input")
++                message = _mask_hidden_input(err_msg, value) if hide_input else err_msg
++                if not message.startswith("Error:") and not invalid_prompt_message and not str(e):
++                    # keep legacy/fallback error format if appropriate or use standard echo
++                    pass
++                if not invalid_prompt_message and not str(e):
++                    echo(_("Error: {message}").format(message=message), err=err)
++                else:
++                    echo(message, err=err)
++                continue
++
+         if not confirmation_prompt:
+             return result
+         while True:

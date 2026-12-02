@@ -1,0 +1,7 @@
+[
+  "test_feature.py::test_option_help_group_happy_path",
+  "test_feature.py::test_subcommand_help_group_happy_path",
+  "test_feature.py::test_default_parameter_values_and_backwards_compatibility",
+  "test_feature.py::test_edge_cases_whitespace_and_empty_strings",
+  "test_feature.py::test_interaction_with_decorators_and_nesting"
+]

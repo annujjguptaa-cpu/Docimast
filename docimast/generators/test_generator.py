@@ -269,7 +269,10 @@ def generate_tests(
         "SystemExit and puts the message in result.output; NEVER assert isinstance(result.exception, UsageError/Abort) "
         "unless you pass standalone_mode=False (or use result.exit_code != 0 and assert the message/text). "
         "Also do not assert result_type directly with isinstance(..., Exception); inspect result.exception.\n"
-        "6. 100% deterministic: NO network, NO random, NO sleep, NO real clock assertions, NO Path.home().\n"
+        "6. Click API rules: NEVER instantiate `click.Parameter(...)` directly (Parameter is abstract; use `click.Option` "
+        "or `click.Argument`). Also NEVER import parameter/attribute names like `from click.testing import <param>` unless "
+        "the specification explicitly defines a module-level function or class by that name.\n"
+        "7. 100% deterministic: NO network, NO random, NO sleep, NO real clock assertions, NO Path.home().\n"
         "Return ONLY Python source code."
     )
 

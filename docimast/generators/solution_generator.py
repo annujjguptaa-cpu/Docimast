@@ -134,8 +134,10 @@ def extract_relevant_source(
     mentioned.update(idea.new_public_names)
     mentioned.update(t.split(".")[-1] for t in list(mentioned) if "." in t)
     for sym in (
-        "Command", "Group", "Option", "Argument", "Parameter", "Context",
+        "Command", "Group", "Option", "Argument", "Parameter", "Context", "CliRunner",
         "Choice", "HelpFormatter", "prompt", "confirm", "format_options", "format_arguments",
+        "isolation", "make_env", "invoke", "parse_args", "consume_value", "type_cast_value",
+        "handle_parse_result", "prompt_for_value",
     ):
         if sym.lower() in instruction_text.lower():
             mentioned.add(sym)

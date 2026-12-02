@@ -17,13 +17,15 @@ def test_fake_provider_valid_json_and_logging(tmp_path: Path) -> None:
     out = provider.chat_json("sys prompt", "user prompt", temperature=0.1, json_schema={"type": "object"})
     assert out == {"ok": True, "count": 2}
 
-    logs = sorted((tmp_path / "run_1" / "llm_calls").glob("*.json"))
+    logs = sorted((tmp_path / "run_1" / "logs").glob("llm_*.json"))
     assert len(logs) == 1
     payload = json.loads(logs[0].read_text(encoding="utf-8"))
     assert payload["provider"] == "fake"
     assert payload["model"] == "fake-1"
     assert payload["system"] == "sys prompt"
     assert payload["user"] == "user prompt"
+    assert payload["prompt"] == {"system": "sys prompt", "user": "user prompt"}
+    assert payload["parsed_result"] == {"ok": True, "count": 2}
     assert payload["raw_response"] == '{"ok": true, "count": 2}'
     assert payload["seconds"] >= 0.0
 
@@ -47,7 +49,7 @@ def test_fake_provider_broken_then_fixed_json_retries(tmp_path: Path) -> None:
     assert len(provider.calls) == 3
     assert "Retry 1/2" in provider.calls[1]["user"]
     assert "Retry 2/2" in provider.calls[2]["user"]
-    logs = sorted((tmp_path / "run_3" / "llm_calls").glob("*.json"))
+    logs = sorted((tmp_path / "run_3" / "logs").glob("llm_*.json"))
     assert len(logs) == 3
 
 

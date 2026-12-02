@@ -132,6 +132,7 @@ class LLMProvider(ABC):
                     seconds=elapsed,
                     json_schema=None,
                     attempt=1,
+                    parsed_result=raw,
                 )
             return raw
 
@@ -162,7 +163,7 @@ class LLMProvider(ABC):
             elapsed = time.monotonic() - t0
 
             try:
-                cleaned, _ = _validate_json_response(raw, json_schema)
+                cleaned, parsed_obj = _validate_json_response(raw, json_schema)
                 if self.evidence_logger is not None:
                     self.evidence_logger.log_llm_call(
                         provider=self.provider_name,
@@ -174,6 +175,7 @@ class LLMProvider(ABC):
                         seconds=elapsed,
                         json_schema=json_schema,
                         attempt=attempt,
+                        parsed_result=parsed_obj if json_schema is not None else cleaned,
                     )
                 return cleaned
             except (ValueError, json.JSONDecodeError) as exc:

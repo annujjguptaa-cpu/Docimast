@@ -1,0 +1,134 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..921c323 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1032,6 +1032,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    help_group: str | None
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1048,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1078,9 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        if help_group is not None and not isinstance(help_group, str):
++            raise TypeError("help_group must be a string or None.")
++        self.help_group = help_group.strip() or None if isinstance(help_group, str) else None
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1295,15 +1300,22 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        groups: dict[str | None, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+             if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
+-
+-        if opts:
+-            with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++                group = getattr(param, "help_group", None)
++                groups.setdefault(group, []).append(rv)
++
++        if groups:
++            default_opts = groups.pop(None, None)
++            if default_opts:
++                with formatter.section(_("Options")):
++                    formatter.write_dl(default_opts)
++            for group_name, opts in groups.items():
++                if group_name and opts:
++                    with formatter.section(group_name):
++                        formatter.write_dl(opts)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+@@ -1726,6 +1738,7 @@ class Group(Command):
+     subcommand_metavar: str
+     chain: bool
+     _result_callback: t.Callable[..., t.Any] | None
++    help_group: str | None
+ 
+     def __init__(
+         self,
+@@ -1738,9 +1751,10 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        help_group: str | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+-        super().__init__(name, **kwargs)
++        super().__init__(name, help_group=help_group, **kwargs)
+ 
+         if commands is None:
+             commands = {}
+@@ -1990,18 +2004,23 @@ class Group(Command):
+ 
+             commands.append((subcommand, cmd))
+ 
+-        # allow for 3 times the default spacing
+         if len(commands):
+             limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+ 
+-            rows = []
++            groups: dict[str | None, list[tuple[str, str]]] = {}
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                group = getattr(cmd, "help_group", None)
++                groups.setdefault(group, []).append((subcommand, help))
+ 
+-            if rows:
++            default_rows = groups.pop(None, None)
++            if default_rows:
+                 with formatter.section(_("Commands")):
+-                    formatter.write_dl(rows)
++                    formatter.write_dl(default_rows)
++            for group_name, rows in groups.items():
++                if group_name and rows:
++                    with formatter.section(group_name):
++                        formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+@@ -2324,6 +2343,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    help_group: str | None
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2372,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        help_group: str | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2403,9 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        if help_group is not None and not isinstance(help_group, str):
++            raise TypeError("help_group must be a string or None.")
++        self.help_group = help_group.strip() or None if isinstance(help_group, str) else None
+ 
+         if help:
+             help = inspect.cleandoc(help)

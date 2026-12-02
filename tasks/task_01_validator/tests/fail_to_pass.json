@@ -1,0 +1,8 @@
+[
+  "test_feature.py::test_validator_happy_path",
+  "test_feature.py::test_validator_raises_exception",
+  "test_feature.py::test_validator_default_value_failure",
+  "test_feature.py::test_validator_type_conversion_precedence",
+  "test_feature.py::test_validator_with_hide_input",
+  "test_feature.py::test_validator_stream_handling_err"
+]
