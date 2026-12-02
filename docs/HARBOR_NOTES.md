@@ -75,7 +75,15 @@ Verified in `harbor/agents/nop.py` (`NopAgent`):
 - Both `NopAgent.setup()` and `NopAgent.run()` are no-ops (`pass`).
 - It does not copy `solution/` or run any commands in the container; the environment remains at its initial base image state when `Verifier` executes `/tests/test.sh`.
 
-## 6. Runtime Confirmation & Remaining UNCONFIRMED Items
+## 6. Target `pallets/click` Environment & Pytest Details
+
+- **Required `less` package in `environment/Dockerfile`**: `python:3.12-slim` omits the `less` binary, causing `tests/test_utils/test_echo_via_pager.py` (24 `less` test cases) to fail. Any `click` task `Dockerfile` built on `python:3.12-slim` must install `less` alongside `git` (`apt-get install -y --no-install-recommends git less`) automatically in the package builder and validator checks.
+- **Why `31000 deselected` appears in full-suite `pytest` output**: This comes directly from `pallets/click`'s own `pyproject.toml` under `[tool.pytest.ini_options]`:
+  - `addopts = "-m 'not stress'"`
+  - `markers = ["stress: high-iteration stress tests for race conditions (deselect with '-m \"not stress\"')"]`
+  - Collecting with `-m stress` (`--override-ini=addopts=`) confirms exactly `31000/33459` tests are marked `@pytest.mark.stress` (in `tests/test_stream_lifecycle.py` and `tests/test_utils/test_echo_via_pager.py`, e.g., 1,000-iteration parameterized stress loops), which `click`'s standard test run intentionally excludes and only runs in its dedicated `tox -e stress` environment.
+
+## 7. Runtime Confirmation & Remaining UNCONFIRMED Items
 
 - **Confirmed in live Harbor 0.25.0 Docker runs (`shared` verifier mode)**:
   - `harbor run -p tasks_manual/hand_task_001 -a nop -k 1 -o out/nop --no-delete -y` built the container from `environment/Dockerfile`, left `/app` untouched, executed `/tests/test.sh`, read `/logs/verifier/reward.txt` (`0.0`), and wrote trial logs under `out/nop/<timestamp>/<trial_id>/` (`result.json`, `trial.log`, `verifier/test-stdout.txt`, `verifier/reward.txt`, `agent/`, `artifacts/`).

@@ -1,0 +1,20 @@
+[
+  "test_feature.py::test_default_command_attribute_and_basic_invocation",
+  "test_feature.py::test_default_command_via_decorator_and_group_options",
+  "test_feature.py::test_default_command_explicit_subcommand_overrides_default",
+  "test_feature.py::test_default_command_unknown_subcommand_still_fails",
+  "test_feature.py::test_default_command_conflicts_with_invoke_without_command",
+  "test_feature.py::test_default_command_no_args_is_help_defaults_and_override",
+  "test_feature.py::test_default_command_subcommand_metavar_optional[False-[COMMAND] [ARGS]...]",
+  "test_feature.py::test_default_command_subcommand_metavar_optional[True-[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...]",
+  "test_feature.py::test_default_command_help_flag_shows_group_help",
+  "test_feature.py::test_default_command_missing_target_raises_no_such_command",
+  "test_feature.py::test_default_command_result_callback_and_chain[False-42]",
+  "test_feature.py::test_default_command_result_callback_and_chain[True-[42]]",
+  "test_feature.py::test_default_command_token_normalize_func",
+  "test_feature.py::test_flaky_default_command[0]",
+  "test_feature.py::test_flaky_default_command[1]",
+  "test_feature.py::test_flaky_default_command[2]",
+  "test_feature.py::test_flaky_default_command[3]",
+  "test_feature.py::test_flaky_default_command[4]"
+]
